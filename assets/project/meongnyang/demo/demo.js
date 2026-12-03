@@ -64,7 +64,7 @@
     draw(t);
   }
   const kick = () => { draw(performance.now() / 1000); };
-  const ACT = { snack: v => b.giveSnack(v) || talk('목욕 끝나고 먹을래!'), ball: () => b.throwBall(W * .55, 260, (Math.random() < .5 ? -1 : 1) * 320, 260), bath: () => b.startBath(), nap: () => b.state === 'nap' ? b.touch() : b.bathT > 0 || b.goHome(), style: () => { clay = !clay; box.querySelector('[data-a=style]').textContent = clay ? '픽셀로 보기' : '클레이로 보기'; kick(); } };
+  const ACT = { snack: v => b.giveSnack(v) || talk('목욕 끝나고 먹을래!'), ball: () => b.throwBall(W * .55, 260, (Math.random() < .5 ? -1 : 1) * 320, 260), bath: () => b.startBath(), nap: () => b.state === 'nap' ? b.touch() : b.bathT > 0 || b.goHome(), style: v => { clay = v === 'clay'; box.querySelectorAll('[data-a=style]').forEach(e => e.setAttribute('aria-pressed', e.dataset.v === v)); kick(); } };
   box.addEventListener('click', e => { const t = e.target.closest('[data-a]'); if (!t) return; wake = performance.now() + 20000; ACT[t.dataset.a](t.dataset.v); });
   let mx = 0, mt = 0;
   cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H, n = performance.now(); b.cursorX = x;

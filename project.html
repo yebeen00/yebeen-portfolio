@@ -1477,6 +1477,30 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
 .mny-b button:focus-visible{outline:3px solid #c8102e;outline-offset:2px}
 .mny-b button:active{transform:translateY(1px)}
 @container (max-width:640px){.mny-g.g3{grid-template-columns:1fr 1fr;gap:14px 10px}.mny-b button{flex:1 0 calc(25% - 8px);padding:0 4px;font-size:14px}}
+/* a label row and style switch over the stage, the actions in two named groups under it */
+.mny-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mny-n{margin:0;font-family:var(--kserif);font-size:14px;font-weight:500;color:#1f2d3a}
+.mny-st{display:flex;border:1px solid #1f2d3a;border-radius:4px;overflow:hidden}
+.mny-st button{min-height:40px;padding:0 20px;border:0;background:#fff;color:#1f2d3a;font:500 15px var(--sans);cursor:pointer}
+.mny-st button+button{border-left:1px solid #1f2d3a}
+.mny-st button[aria-pressed=true]{background:#1f2d3a;color:#fff}
+.mny-st button:focus-visible{outline:3px solid #c8102e;outline-offset:-3px}
+.mny-ctl{display:flex;gap:14px 36px;flex-wrap:wrap}
+.mny-grp p{margin:0 0 8px;font-family:var(--kserif);font-size:14px;font-weight:600;color:#1f2d3a}
+.mny-ctl .mny-b{justify-content:flex-start}
+.mny-g.g5{grid-template-columns:repeat(5,1fr);gap:1.6cqw}
+.mny figcaption b{font-weight:600;margin-right:.45em}
+.mn.mny.desk{--g:none;padding:0}
+.desk video{display:block;width:100%;height:auto;border-radius:6px}
+.desk figcaption{color:var(--ink-2);text-align:left;font-size:13.5px;font-weight:400}
+.mny-two{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.mny-c{display:grid;gap:1.6cqw;align-content:start}
+.mny-c .en{margin:0;font-family:var(--serif);font-size:clamp(26px,2.6cqw,36px);line-height:1;color:#1f2d3a}
+.mny-c ul{margin:4px 0 0;padding:0;list-style:none;font-family:var(--kserif);font-size:15.5px;font-weight:500;line-height:1.7;color:#1f2d3a;word-break:keep-all}
+.mny-ui{display:grid;gap:4cqw}
+.mny-ui figcaption{text-align:left;line-height:1.65;font-weight:400;word-break:keep-all}
+.mny-ui figcaption b{display:block;font-size:16px}
+@container (max-width:640px){.mny-g.g5{grid-template-columns:1fr 1fr;gap:14px 10px}.mny-ui{gap:24px}.mny-c{gap:10px}.mny-two{gap:12px}.mny-c ul{font-size:13.5px}.mny-ctl{gap:18px}.mny-grp{width:100%}.mny-g.g5 .mi:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -2067,20 +2091,24 @@ const PROJECTS = [
     id: 'meongnyang', name: '오늘도 멍멍냥냥', desc: '사진 속 반려동물을 바탕화면에 데려오는 데스크톱 펫 앱',
     title: '오늘도 멍멍냥냥<br>늘 곁에 있는 나의 작은 친구',
     cat: 'Desktop App', client: '개인 프로젝트', period: '2026', cover: 'assets/work/meongnyang.jpg',
-    role: '아이디에이션 · 캐릭터 디자인', style: 'Pixel · Clay', // a Role line in place of Design 100%, and the styles
-    tools: 'Electron, Canvas', ai: 'Claude (그림 코드 및 앱 구현)',
+    role: '서비스 아이디에이션 · 캐릭터 콘셉트 및 스타일 설계', style: 'Pixel · Clay', // a Role line in place of Design 100%, and the styles
+    ai: 'Claude를 활용한 캐릭터 렌더링 코드 및 앱 기능 구현',
     blocks: [
       { src: 'assets/project/meongnyang/hero.jpg', w: 2000, h: 1125, alt: '찰흙 강아지와 눈 쌓인 트리 집, ‘오늘도 멍멍냥냥’ 타이틀' },
-      { label: 'Overview', p: '반려동물을 바탕화면에서 만날 수 있도록 구현한 데스크톱 앱입니다. 아이디에이션부터 캐릭터 디자인까지 진행하며, 픽셀과 클레이 두 가지 스타일로 서로 다른 매력을 담았습니다. 레트로 감성의 픽셀과 포근하고 입체적인 클레이 캐릭터를 통해 일상 속 작은 즐거움을 전합니다.' },
+      { label: 'Overview', p: '작업하는 일상에도 반려동물과 함께하는 기분을 전하고자 기획한 데스크톱 앱입니다. 픽셀의 경쾌함과 클레이의 포근함을 담은 두 가지 캐릭터 스타일을 디자인하고, 생김새와 색, 무늬, 옷을 조합해 나만의 작은 친구를 만들 수 있도록 구성했습니다.' },
+      { html: `<section class="mn-h"><p class="en">01. On Desktop</p><h3>작업하는 곁에 머무는 친구</h3><p>일하는 동안 바탕화면을 거닐고, 손길이 닿으면 반응합니다.</p></section>` },
+      { html: `<section class="mn mny desk" aria-label="데스크톱 사용 장면"><figure class="mi" style="--r:1.7778;--k:0"><video src="assets/project/meongnyang/desktop.mp4" poster="assets/project/meongnyang/desktop.jpg" width="1600" height="900" muted loop autoplay playsinline preload="metadata" aria-label="작업 창 아래를 걷던 강아지를 쓰다듬고 목욕시키는 화면"></video><figcaption>작업 창은 연출한 화면이며, 강아지와 집은 앱의 실제 움직임입니다.</figcaption></figure></section>` },
+      { html: `<section class="mn-h"><p class="en">02. Two Styles</p><h3>같은 친구, 서로 다른 두 가지 매력</h3><p>캐릭터의 특징은 유지하면서, 픽셀의 간결한 형태와 클레이의 부드러운 질감으로 각각의 개성을 표현했습니다.</p></section>` },
+      { html: `<section class="mn mny two" aria-label="픽셀과 클레이 스타일 비교"><div class="mny-two"><div class="mny-c"><p class="en">Pixel</p><figure class="mi" style="--r:1.0000;--k:0"><img src="assets/project/meongnyang/style-pixel.jpg" width="1000" height="1000" alt="모눈 위 픽셀 강아지" loading="lazy"></figure><figure class="mi" style="--r:1.5625;--k:0"><img src="assets/project/meongnyang/style-pixel-2.jpg" width="1000" height="640" alt="픽셀 강아지 옆모습과 픽셀 트리 집" loading="lazy"></figure><ul><li>도트로 간결하게 표현한 형태</li><li>레트로하고 경쾌한 인상</li></ul></div><div class="mny-c"><p class="en">Clay</p><figure class="mi" style="--r:1.0000;--k:1"><img src="assets/project/meongnyang/style-clay.jpg" width="1000" height="1000" alt="찰흙 질감의 클레이 강아지" loading="lazy"></figure><figure class="mi" style="--r:1.5625;--k:1"><img src="assets/project/meongnyang/style-clay-2.jpg" width="1000" height="640" alt="클레이 강아지 옆모습과 클레이 트리 집" loading="lazy"></figure><ul><li>둥근 형태와 입체적인 질감</li><li>부드럽고 포근한 인상</li></ul></div></div></section>` },
+      { html: `<section class="mn-h"><p class="en">03. Play</p><h3>작은 친구와 잠깐 놀아볼까요?</h3><p>간식을 주고, 목욕을 시키고, 부드럽게 쓰다듬어 보세요. 픽셀과 클레이 스타일도 바꿔볼 수 있어요.</p></section>` },
       // the app's own drawing and behaviour code runs here; its scripts load when the block comes near
-      { html: `<section class="mn-h"><p class="en">01. Play</p><h3>앱 속 친구를 직접 만나 보기</h3><p>앱과 같은 그림·행동 코드를 페이지에 옮겼습니다. 간식을 주고, 씻기고, 강아지를 문질러 쓰다듬어 보세요.</p></section>` },
-      { html: `<section class="mn mny mny-play" aria-label="오늘도 멍멍냥냥 체험"><div class="mny-cv"><canvas role="img" aria-label="트리 집 옆에서 노는 찰흙 강아지"></canvas><p class="mny-say" aria-live="polite"></p></div><div class="mny-b"><button type="button" data-a="snack" data-v="carrot">당근</button><button type="button" data-a="snack" data-v="sweetpotato">고구마</button><button type="button" data-a="snack" data-v="cabbage">양배추</button><button type="button" data-a="snack" data-v="gum">양치껌</button><button type="button" data-a="ball">당근인형</button><button type="button" data-a="bath">목욕</button><button type="button" data-a="nap">낮잠</button><button type="button" data-a="style">픽셀로 보기</button></div></section>` },
-      { html: `<section class="mn-h"><p class="en">02. Character System</p><h3>색과 무늬로 완성하는 우리 아이</h3><p>강아지 여섯 가지와 고양이의 생김새에 무늬와 옷을 조합합니다. 사진에서 뽑은 색을 입혀 저마다 다른 모습이 됩니다.</p></section>` },
-      { html: `<section class="mn mny" aria-label="일곱 가지 생김새"><div class="mn-r"><figure class="mi" style="--r:1.8519;--k:0"><img src="assets/project/meongnyang/lineup.jpg" width="2000" height="1080" alt="서로 다른 생김새와 옷을 입은 찰흙 강아지 여섯과 고양이 하나" loading="lazy"></figure></div></section>` },
-      { html: `<section class="mn-h"><p class="en">03. Motion</p><h3>일하는 틈에 찾아오는 작은 즐거움</h3><p>숨 쉬고, 걷고, 잠드는 일상에 반응하는 놀이를 더했습니다. 목욕은 거품, 물 털기, 솜사탕처럼 부푼 털로 이어지도록 구성했습니다.</p></section>` },
+      { html: `<section class="mn mny mny-play" aria-label="오늘도 멍멍냥냥 체험"><div class="mny-top"><p class="mny-n">웹 체험 버전</p><div class="mny-st" role="group" aria-label="캐릭터 스타일"><button type="button" data-a="style" data-v="pixel" aria-pressed="false">Pixel</button><button type="button" data-a="style" data-v="clay" aria-pressed="true">Clay</button></div></div><div class="mny-cv"><canvas role="img" aria-label="트리 집 옆에서 노는 강아지"></canvas><p class="mny-say" aria-live="polite"></p></div><div class="mny-ctl"><div class="mny-grp"><p>간식</p><div class="mny-b"><button type="button" data-a="snack" data-v="carrot">당근</button><button type="button" data-a="snack" data-v="sweetpotato">고구마</button><button type="button" data-a="snack" data-v="cabbage">양배추</button><button type="button" data-a="snack" data-v="gum">양치껌</button></div></div><div class="mny-grp"><p>돌봄과 놀이</p><div class="mny-b"><button type="button" data-a="bath">목욕</button><button type="button" data-a="nap">낮잠</button><button type="button" data-a="ball">당근인형</button></div></div></div></section>` },
+      { html: `<section class="mn-h"><p class="en">04. Character System</p><h3>우리 아이를 닮은 작은 친구</h3><p>여섯 가지 강아지와 한 가지 고양이의 기본 형태에 색과 무늬, 옷을 조합해 나만의 캐릭터를 완성합니다.</p></section>` },
+      { html: `<section class="mn mny" aria-label="일곱 가지 생김새"><div class="mn-r"><figure class="mi" style="--r:1.8519;--k:0"><img src="assets/project/meongnyang/lineup.jpg" width="2000" height="1080" alt="서로 다른 생김새와 옷을 입은 찰흙 강아지 여섯과 고양이 하나" loading="lazy"></figure></div><div class="mny-g g5"><figure class="mi" style="--r:1.0000;--k:0"><img src="assets/project/meongnyang/build-1.jpg" width="700" height="700" alt="색을 입히기 전 강아지 기본 생김새" loading="lazy"><figcaption><b>1</b>생김새</figcaption></figure><figure class="mi" style="--r:1.0000;--k:1"><img src="assets/project/meongnyang/build-2.jpg" width="700" height="700" alt="크림색을 입힌 강아지" loading="lazy"><figcaption><b>2</b>색</figcaption></figure><figure class="mi" style="--r:1.0000;--k:2"><img src="assets/project/meongnyang/build-3.jpg" width="700" height="700" alt="갈색 얼룩을 더한 강아지" loading="lazy"><figcaption><b>3</b>무늬</figcaption></figure><figure class="mi" style="--r:1.0000;--k:3"><img src="assets/project/meongnyang/build-4.jpg" width="700" height="700" alt="파란 물방울 옷을 입은 강아지" loading="lazy"><figcaption><b>4</b>옷</figcaption></figure><figure class="mi" style="--r:1.0000;--k:4"><img src="assets/project/meongnyang/build-5.jpg" width="700" height="700" alt="완성된 강아지가 걷는 옆모습" loading="lazy"><figcaption><b>5</b>완성</figcaption></figure></div></section>` },
+      { html: `<section class="mn-h"><p class="en">05. Motion</p><h3>작은 반응이 만드는 함께하는 기분</h3><p>걷고 잠드는 일상 동작에 간식 먹기와 목욕 등 상호작용을 더했습니다. 목욕 후 부풀어 오른 털처럼, 행동에 따른 변화를 보는 재미를 담았습니다.</p></section>` },
       { html: `<section class="mn mny" aria-label="여섯 가지 동작"><div class="mny-g g3"><figure class="mi" style="--r:1.0000;--k:0"><img src="assets/project/meongnyang/m-walk.jpg" width="800" height="800" alt="걷는 강아지 옆모습" loading="lazy"><figcaption>걷기</figcaption></figure><figure class="mi" style="--r:1.0000;--k:1"><img src="assets/project/meongnyang/m-carrot.jpg" width="800" height="800" alt="당근인형을 물고 걷는 강아지" loading="lazy"><figcaption>당근인형 물어오기</figcaption></figure><figure class="mi" style="--r:1.0000;--k:2"><img src="assets/project/meongnyang/m-eat.jpg" width="800" height="800" alt="고개를 숙여 고구마를 먹는 강아지" loading="lazy"><figcaption>간식 먹기</figcaption></figure><figure class="mi" style="--r:1.0000;--k:0"><img src="assets/project/meongnyang/m-bath.jpg" width="800" height="800" alt="거품에 덮인 강아지" loading="lazy"><figcaption>거품 목욕</figcaption></figure><figure class="mi" style="--r:1.0000;--k:1"><img src="assets/project/meongnyang/m-fluffy.jpg" width="800" height="800" alt="솜사탕처럼 털이 부푼 강아지" loading="lazy"><figcaption>목욕 후</figcaption></figure><figure class="mi" style="--r:1.0000;--k:2"><img src="assets/project/meongnyang/m-nap.jpg" width="800" height="800" alt="트리 집에서 자는 강아지" loading="lazy"><figcaption>낮잠</figcaption></figure></div></section>` },
-      { html: `<section class="mn-h"><p class="en">04. App UI</p><h3>십자수 도안을 닮은 펫 만들기</h3><p>칸 번호가 있는 모눈 위에 정면과 옆모습을 함께 보여주고, 색마다 쓰인 칸 수를 표시했습니다. 글자로 고르던 생김새와 무늬, 옷은 내 펫의 색으로 그린 견본으로 바꿔 결과를 보고 고를 수 있습니다.</p></section>` },
-      { html: `<section class="mn mny ui" aria-label="펫 만들기 화면"><div class="mn-r"><figure class="mi" style="--r:1.3046;--k:0"><img src="assets/project/meongnyang/creator.jpg" width="2000" height="1533" alt="모눈종이 위 펫 미리보기와 생김새·그림체·무늬·옷 견본이 있는 펫 만들기 화면" loading="lazy"></figure></div></section>` },
+      { html: `<section class="mn-h"><p class="en">06. App UI</p><h3>보고 고르며 완성하는 나만의 반려동물</h3><p>정면과 옆모습을 함께 확인하고, 생김새·무늬·옷을 시각적인 견본으로 선택하도록 구성했습니다. 선택 결과를 미리 보며 캐릭터를 완성할 수 있습니다.</p></section>` },
+      { html: `<section class="mn mny ui" aria-label="펫 만들기 화면"><div class="mn-r"><figure class="mi" style="--r:1.3046;--k:0"><img src="assets/project/meongnyang/creator.jpg" width="2000" height="1533" alt="펫 만들기 전체 화면" loading="lazy"></figure></div><div class="mny-ui"><figure class="mi" style="--r:2.2;--k:0"><img src="assets/project/meongnyang/ui-preview.jpg" width="1336" height="606" alt="모눈 위에 나란히 보이는 정면과 옆모습 미리보기" loading="lazy"><figcaption><b>캐릭터 미리보기</b>정면과 걷는 옆모습을 함께 보여 바탕화면에서의 모습을 미리 확인합니다.</figcaption></figure><figure class="mi" style="--r:1.78;--k:1"><img src="assets/project/meongnyang/ui-options.jpg" width="1336" height="750" alt="생김새, 그림체, 무늬, 옷 견본" loading="lazy"><figcaption><b>선택 견본</b>이름만 읽고 고르지 않도록, 내 캐릭터의 색을 입힌 그림으로 선택지를 보여줍니다.</figcaption></figure></div></section>` },
     ],
   },
   {
