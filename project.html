@@ -1458,6 +1458,25 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
 .tx .lead{font-weight:600}
 .tx .p b,.st-sub p b{font-weight:600}
 .tx .p b.w{font-weight:800}
+/* 오늘도 멍멍냥냥: pictures on the app's winter sky, and a block where the pet can be played with */
+.mn.mny{--g:#c4dfec}
+.mn.mny.ui{--g:#dfe8ef}
+.mny .mi img,.mny-cv{border-radius:6px}
+.mny figcaption{margin-top:10px;font-family:var(--kserif);font-size:14.5px;font-weight:500;color:#1f2d3a;text-align:center}
+.mny-g{display:grid;gap:2.4cqw}
+.mny-g.g3{grid-template-columns:repeat(3,1fr)}
+.mn.mny-play{gap:18px}
+.mny-cv{position:relative;overflow:hidden;background:#a9cfe3}
+.mny-cv canvas{display:block;width:100%;aspect-ratio:1000/560;touch-action:pan-y}
+.mny-say{position:absolute;margin:0;padding:6px 14px 7px;border-radius:16px;background:#fffaf0;color:#4a362b;font-family:var(--kserif);font-size:14px;font-weight:600;white-space:nowrap;
+  transform:translate(-50%,-100%);opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 3px 8px rgba(40,60,80,.18)}
+.mny-say.on{opacity:1}
+.mny-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mny-b button{min-height:44px;padding:0 18px;border:1px solid #1f2d3a;border-radius:4px;background:#fff;color:#1f2d3a;font:500 15px var(--kserif);cursor:pointer;transition:background .2s,color .2s}
+.mny-b button:hover{background:#1f2d3a;color:#fff}
+.mny-b button:focus-visible{outline:3px solid #c8102e;outline-offset:2px}
+.mny-b button:active{transform:translateY(1px)}
+@container (max-width:640px){.mny-g.g3{grid-template-columns:1fr 1fr;gap:14px 10px}.mny-b button{flex:1 0 calc(25% - 8px);padding:0 4px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -2045,6 +2064,26 @@ const PROJECTS = [
     ],
   },
   {
+    id: 'meongnyang', name: '오늘도 멍멍냥냥', desc: '사진 속 반려동물을 바탕화면에 데려오는 데스크톱 펫 앱',
+    title: '오늘도 멍멍냥냥<br>늘 곁에 있는 나의 작은 친구',
+    cat: 'Desktop App', client: '개인 프로젝트', period: '2026', cover: 'assets/work/meongnyang.jpg',
+    role: '아이디에이션 · 캐릭터 디자인', style: 'Pixel · Clay', // a Role line in place of Design 100%, and the styles
+    tools: 'Electron, Canvas', ai: 'Claude (그림 코드 및 앱 구현)',
+    blocks: [
+      { src: 'assets/project/meongnyang/hero.jpg', w: 2000, h: 1125, alt: '찰흙 강아지와 눈 쌓인 트리 집, ‘오늘도 멍멍냥냥’ 타이틀' },
+      { label: 'Overview', p: '반려동물을 바탕화면에서 만날 수 있도록 구현한 데스크톱 앱입니다. 아이디에이션부터 캐릭터 디자인까지 진행하며, 픽셀과 클레이 두 가지 스타일로 서로 다른 매력을 담았습니다. 레트로 감성의 픽셀과 포근하고 입체적인 클레이 캐릭터를 통해 일상 속 작은 즐거움을 전합니다.' },
+      // the app's own drawing and behaviour code runs here; its scripts load when the block comes near
+      { html: `<section class="mn-h"><p class="en">01. Play</p><h3>앱 속 친구를 직접 만나 보기</h3><p>앱과 같은 그림·행동 코드를 페이지에 옮겼습니다. 간식을 주고, 씻기고, 강아지를 문질러 쓰다듬어 보세요.</p></section>` },
+      { html: `<section class="mn mny mny-play" aria-label="오늘도 멍멍냥냥 체험"><div class="mny-cv"><canvas role="img" aria-label="트리 집 옆에서 노는 찰흙 강아지"></canvas><p class="mny-say" aria-live="polite"></p></div><div class="mny-b"><button type="button" data-a="snack" data-v="carrot">당근</button><button type="button" data-a="snack" data-v="sweetpotato">고구마</button><button type="button" data-a="snack" data-v="cabbage">양배추</button><button type="button" data-a="snack" data-v="gum">양치껌</button><button type="button" data-a="ball">당근인형</button><button type="button" data-a="bath">목욕</button><button type="button" data-a="nap">낮잠</button><button type="button" data-a="style">픽셀로 보기</button></div></section>` },
+      { html: `<section class="mn-h"><p class="en">02. Character System</p><h3>색과 무늬로 완성하는 우리 아이</h3><p>강아지 여섯 가지와 고양이의 생김새에 무늬와 옷을 조합합니다. 사진에서 뽑은 색을 입혀 저마다 다른 모습이 됩니다.</p></section>` },
+      { html: `<section class="mn mny" aria-label="일곱 가지 생김새"><div class="mn-r"><figure class="mi" style="--r:1.8519;--k:0"><img src="assets/project/meongnyang/lineup.jpg" width="2000" height="1080" alt="서로 다른 생김새와 옷을 입은 찰흙 강아지 여섯과 고양이 하나" loading="lazy"></figure></div></section>` },
+      { html: `<section class="mn-h"><p class="en">03. Motion</p><h3>일하는 틈에 찾아오는 작은 즐거움</h3><p>숨 쉬고, 걷고, 잠드는 일상에 반응하는 놀이를 더했습니다. 목욕은 거품, 물 털기, 솜사탕처럼 부푼 털로 이어지도록 구성했습니다.</p></section>` },
+      { html: `<section class="mn mny" aria-label="여섯 가지 동작"><div class="mny-g g3"><figure class="mi" style="--r:1.0000;--k:0"><img src="assets/project/meongnyang/m-walk.jpg" width="800" height="800" alt="걷는 강아지 옆모습" loading="lazy"><figcaption>걷기</figcaption></figure><figure class="mi" style="--r:1.0000;--k:1"><img src="assets/project/meongnyang/m-carrot.jpg" width="800" height="800" alt="당근인형을 물고 걷는 강아지" loading="lazy"><figcaption>당근인형 물어오기</figcaption></figure><figure class="mi" style="--r:1.0000;--k:2"><img src="assets/project/meongnyang/m-eat.jpg" width="800" height="800" alt="고개를 숙여 고구마를 먹는 강아지" loading="lazy"><figcaption>간식 먹기</figcaption></figure><figure class="mi" style="--r:1.0000;--k:0"><img src="assets/project/meongnyang/m-bath.jpg" width="800" height="800" alt="거품에 덮인 강아지" loading="lazy"><figcaption>거품 목욕</figcaption></figure><figure class="mi" style="--r:1.0000;--k:1"><img src="assets/project/meongnyang/m-fluffy.jpg" width="800" height="800" alt="솜사탕처럼 털이 부푼 강아지" loading="lazy"><figcaption>목욕 후</figcaption></figure><figure class="mi" style="--r:1.0000;--k:2"><img src="assets/project/meongnyang/m-nap.jpg" width="800" height="800" alt="트리 집에서 자는 강아지" loading="lazy"><figcaption>낮잠</figcaption></figure></div></section>` },
+      { html: `<section class="mn-h"><p class="en">04. App UI</p><h3>십자수 도안을 닮은 펫 만들기</h3><p>칸 번호가 있는 모눈 위에 정면과 옆모습을 함께 보여주고, 색마다 쓰인 칸 수를 표시했습니다. 글자로 고르던 생김새와 무늬, 옷은 내 펫의 색으로 그린 견본으로 바꿔 결과를 보고 고를 수 있습니다.</p></section>` },
+      { html: `<section class="mn mny ui" aria-label="펫 만들기 화면"><div class="mn-r"><figure class="mi" style="--r:1.3046;--k:0"><img src="assets/project/meongnyang/creator.jpg" width="2000" height="1533" alt="모눈종이 위 펫 미리보기와 생김새·그림체·무늬·옷 견본이 있는 펫 만들기 화면" loading="lazy"></figure></div></section>` },
+    ],
+  },
+  {
     id: 'soil-proposal', name: 'S-OIL 제안', desc: '블로그·SNS 시리즈 콘텐츠 디자인 제안',
     title: 'S-OIL<br>브랜드의 역사와 일상을 연결하는<br>디지털 콘텐츠 디자인 제안',
     cat: 'Proposal', client: 'S-OIL', period: '2026', cover: 'assets/work/soil-proposal.jpg',
@@ -2102,7 +2141,8 @@ const PROJECTS = [
   $('#k').innerHTML = `<span>${P.cat}</span><span>${P.client}</span><b>${P.period}</b>`;
   { const t = (P.title || `${P.name}<br>${P.desc}`).split('<br>'); // brand on the first line, the description below it set smaller
     $('#ttl').innerHTML = t[0] + (t.length > 1 ? `<span class="sub">${t.slice(1).join('<br>')}</span>` : ''); }
-  $('#meta').innerHTML = `<dt>Design</dt><dd>100%${P.scope ? `<span class="scope">${P.scope.join('<br>')}</span>` : ''}</dd>`
+  $('#meta').innerHTML = (P.role ? `<dt>Role</dt><dd>${P.role}</dd>` : `<dt>Design</dt><dd>100%${P.scope ? `<span class="scope">${P.scope.join('<br>')}</span>` : ''}</dd>`)
+    + (P.style ? `<dt>Style</dt><dd>${P.style}</dd>` : '')
     + (P.tools ? `<dt>Tools</dt><dd>${P.tools}</dd>` : '')
     + (P.ai ? `<dt>AI</dt><dd>${P.ai}</dd>` : '');
 
@@ -2130,6 +2170,12 @@ const PROJECTS = [
     + `<div class="cap"><h3>${x.name}</h3><p class="d">${x.desc}</p><p class="mono m"><b>${x.period}</b> / ${x.cat}</p></div></a>`).join('')}</div></section>`;
   const back = `<a class="back back-m mono" href="work.html"><span>↪︎</span>Back to list</a>`; // phones only
   $('#body').innerHTML = html + back + more;
+
+  // 오늘도 멍멍냥냥: the demo's scripts load as its block comes near
+  { const play = $('.mny-play');
+    if (play) { const near = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; near.disconnect();
+      ['pixel', 'clay', 'brain', 'demo'].reduce((q, n) => q.then(() => new Promise((ok, no) => { const e = document.createElement('script'); e.src = `assets/project/meongnyang/demo/${n}.js`; e.onload = ok; e.onerror = no; document.body.append(e); })), Promise.resolve()).catch(() => {});
+    }, { rootMargin: '600px' }); near.observe(play); } }
 
   // smooth wheel scrolling on mouse and trackpad, as on the main page; touch screens keep their own scrolling
   const touch = matchMedia('(pointer: coarse)').matches;
